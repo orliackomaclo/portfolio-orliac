@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+  SOURCE DU CV PDF (public/cv-orliac-komaclo.pdf)
+  Pour le régénérer après modification :
+    - ouvre ce fichier dans Chrome → Imprimer (Ctrl+P) → « Enregistrer au format PDF »,
+      Marges : Aucune, cocher « Graphiques d'arrière-plan » ;
+    - enregistre-le sous public/cv-orliac-komaclo.pdf.
+  Les textes entre [ ] sont à remplir.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV · Orliac Komaclo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;600;700;800&display=swap">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --violet: #5B3DF5; --nuit: #17142A; --texte: #4A4660; --texte-2: #6E6A80;
+    --lavande: #EFEBFF; --fond: #F7F6FC; --bordure: #E9E7F3; --peche: #FFF1EA; --menthe: #E6F7EF; --ciel: #E3F2FD;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font: 400 9.6pt/1.55 "Sora", Arial, sans-serif; color: var(--texte); -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+  .page { width: 210mm; height: 297mm; display: grid; grid-template-columns: 68mm 1fr; overflow: hidden; }
+  aside { background: var(--fond); padding: 16mm 9mm 14mm 11mm; display: flex; flex-direction: column; gap: 8mm; }
+  main { padding: 16mm 13mm 14mm 11mm; display: flex; flex-direction: column; gap: 7mm; }
+  h1, h2, h3 { margin: 0; color: var(--nuit); letter-spacing: -0.03em; }
+  p { margin: 0; }
+  .badge { width: 15mm; height: 15mm; border-radius: 4.5mm; background: var(--violet); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14pt; letter-spacing: -0.03em; }
+  .photo { width: 30mm; height: 30mm; border-radius: 50%; border: 1.6pt dashed var(--violet); display: grid; place-items: center; color: var(--violet); font-weight: 600; font-size: 8.5pt; background: #fff; }
+  .label { font-size: 7.4pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--violet); margin-bottom: 2.6mm; }
+  .contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4mm; font-size: 8.6pt; }
+  .contact span { display: block; font-size: 7pt; color: var(--texte-2); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .contact b { color: var(--nuit); font-weight: 600; word-break: break-word; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.6mm; }
+  .chips span { font: 500 7.6pt/1 "JetBrains Mono", monospace; color: var(--nuit); background: #fff; border: .6pt solid var(--bordure); padding: 1.6mm 2.4mm; border-radius: 99px; }
+  .group + .group { margin-top: 3.4mm; }
+  .group h3 { font-size: 8.4pt; letter-spacing: -0.01em; margin-bottom: 1.6mm; }
+  .ph { color: var(--violet); background: var(--lavande); border-radius: 1.2mm; padding: 0 1mm; font-weight: 600; }
+  .head h1 { font-size: 27pt; font-weight: 800; line-height: 1.02; }
+  .head .role { margin-top: 2.4mm; font-size: 11pt; color: var(--nuit); font-weight: 600; }
+  .head .role b { color: var(--violet); }
+  .dispo { display: inline-flex; align-items: center; gap: 2mm; margin-top: 3.4mm; background: var(--lavande); color: #4B2FE0; font-size: 7.8pt; font-weight: 600; padding: 1.4mm 3mm; border-radius: 99px; }
+  .dispo i { width: 2mm; height: 2mm; border-radius: 50%; background: #22C55E; }
+  .resume { font-size: 9.6pt; color: var(--texte); max-width: 118mm; }
+  .xp { display: grid; gap: 4.4mm; }
+  .job { display: grid; grid-template-columns: 11mm 1fr; gap: 4mm; }
+  .pastille { width: 11mm; height: 11mm; border-radius: 3.4mm; display: grid; place-items: center; font-weight: 800; font-size: 8.4pt; }
+  .p-lav { background: var(--lavande); color: #4B2FE0; } .p-ciel { background: var(--ciel); color: #0B5FAA; } .p-peche { background: var(--peche); color: #B23C10; }
+  .job .date { font: 500 7.6pt/1.3 "JetBrains Mono", monospace; color: var(--texte-2); }
+  .job h3 { font-size: 10.4pt; margin: .6mm 0 1.2mm; }
+  .job ul { margin: 1.2mm 0 0; padding-left: 4mm; }
+  .job li { margin: .5mm 0; }
+  .projets { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .projet { border: .6pt solid var(--bordure); border-radius: 3.6mm; padding: 3mm 3.6mm; display: grid; gap: .8mm; align-content: start; }
+  .projet h3 { font-size: 9.6pt; display: flex; align-items: center; gap: 2mm; }
+  .projet h3 i { width: 2.6mm; height: 2.6mm; border-radius: 1mm; display: inline-block; }
+  .projet .sub { font-size: 7.6pt; font-weight: 600; color: var(--violet); }
+  .projet p { font-size: 8pt; line-height: 1.45; }
+  .projet .tech { font: 400 7pt/1.3 "JetBrains Mono", monospace; color: var(--texte-2); }
+  .foot { margin-top: auto; font-size: 7.4pt; color: var(--texte-2); }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <div class="badge">OK</div>
+    <div class="photo">[Ta photo]</div>
+    <div>
+      <p class="label">Contact</p>
+      <ul class="contact">
+        <li><span>Email</span><b class="ph">[ton@email.com]</b></li>
+        <li><span>Téléphone</span><b class="ph">[+229 …]</b></li>
+        <li><span>LinkedIn</span><b>Orliac Komaclo</b></li>
+        <li><span>GitHub</span><b class="ph">[ton-pseudo]</b></li>
+        <li><span>Portfolio</span><b class="ph">[ton-domaine]</b></li>
+        <li><span>Ville</span><b>Cotonou, Bénin</b></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label">Compétences</p>
+      <div class="group"><h3>Back-end</h3><div class="chips"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span></div></div>
+      <div class="group"><h3>Front-end</h3><div class="chips"><span>HTML / CSS</span><span>JavaScript</span><span>Vue.js</span></div></div>
+      <div class="group"><h3>Données</h3><div class="chips"><span>PostgreSQL</span><span>Alembic</span></div></div>
+      <div class="group"><h3>Déploiement</h3><div class="chips"><span>Render</span><span>Git &amp; GitHub</span></div></div>
+    </div>
+    <div>
+      <p class="label">Formation</p>
+      <p><b style="color:var(--nuit)" class="ph">[Formation]</b></p>
+      <p class="ph" style="display:inline-block;margin-top:1mm">[École] · [Année]</p>
+    </div>
+    <div>
+      <p class="label">Langues</p>
+      <p>Français · <span class="ph">[autre langue · niveau]</span></p>
+    </div>
+  </aside>
+
+  <main>
+    <div class="head">
+      <h1>Orliac Komaclo</h1>
+      <p class="role">Développeur web · <b>sites et API</b></p>
+      <span class="dispo"><i></i>Disponible pour de nouveaux projets</span>
+    </div>
+
+    <p class="resume">Développeur basé à Cotonou. Passé par l'agence Go Digital Technology, je conçois aujourd'hui des sites vitrines, des plateformes et des back-ends FastAPI avec mon studio Layers Tec, de la modélisation des données jusqu'à la mise en ligne.</p>
+
+    <section>
+      <p class="label">Expérience</p>
+      <div class="xp">
+        <div class="job">
+          <span class="pastille p-lav">LT</span>
+          <div>
+            <p class="date"><span class="ph">[Année]</span> — aujourd'hui</p>
+            <h3>Fondateur &amp; développeur · Layers Tec</h3>
+            <p>Studio digital à Cotonou : sites vitrines, refontes et back-ends sur mesure.</p>
+            <ul>
+              <li>QuickEat : API FastAPI multi-restaurants (abonnements, sessions de table, commandes, statistiques).</li>
+              <li>Refontes des sites du Groupe ADECO et d'Ola Compagny.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <span class="pastille p-ciel">GD</span>
+          <div>
+            <p class="date"><span class="ph">[Année]</span> — <span class="ph">[Année]</span></p>
+            <h3><span class="ph">[Poste]</span> · Go Digital Technology</h3>
+            <ul>
+              <li>Développement de Freekawa, plateforme de dons aux créateurs avec paiement mobile money (FedaPay).</li>
+              <li>Refonte du site de l'agence : services, solutions maison.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="label">Projets choisis</p>
+      <div class="projets">
+        <div class="projet">
+          <h3><i style="background:linear-gradient(135deg,#5B3DF5,#8C79FE)"></i>QuickEat</h3>
+          <p class="sub">Back-end · Commande par QR code</p>
+          <p>Isolation des données par restaurant, cycle de vie des commandes, revenu calculé uniquement sur les commandes payées.</p>
+          <p class="tech">FastAPI · PostgreSQL · Alembic · Render</p>
+        </div>
+        <div class="projet">
+          <h3><i style="background:linear-gradient(135deg,#FF8256,#FFAF48)"></i>Freekawa</h3>
+          <p class="sub">Plateforme · Soutien aux créateurs</p>
+          <p>Dons du public aux créateurs de contenu : profils, catégories, défis, mobile money.</p>
+          <p class="tech"><span class="ph">[Techno]</span> · FedaPay</p>
+        </div>
+        <div class="projet">
+          <h3><i style="background:linear-gradient(135deg,#189469,#4CCD9E)"></i>Groupe ADECO</h3>
+          <p class="sub">Refonte · Site institutionnel</p>
+          <p>Pôles d'activité, initiatives et événements d'un groupe multisectoriel.</p>
+        </div>
+        <div class="projet">
+          <h3><i style="background:linear-gradient(135deg,#1586DF,#35C1F2)"></i>Go Digital</h3>
+          <p class="sub">Refonte · Site d'agence</p>
+          <p>Services (design, développement, data, cybersécurité) et solutions maison.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot">Portfolio et études de cas : <span class="ph">[ton-domaine]</span></p>
+  </main>
+</div>
+</body>
+</html>
