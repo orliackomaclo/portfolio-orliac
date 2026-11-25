@@ -8,19 +8,21 @@ export const profil = {
   prenom: 'Orliac',
   nom: 'Orliac Komaclo',
   initiales: 'OK',
-  titre: 'Développeur web',
+  titre: 'Développeur web freelance',
   ville: 'Cotonou, Bénin',
   disponible: true,
-  // Mets ta photo dans public/ (ex. public/orliac.jpg) puis : photo: './orliac.jpg'
-  photo: '',
-  // Remplace par ton CV si tu en as un autre (fichier dans public/)
+  // Photo dans public/
+  photo: './orliac.jpg',
+  // CV téléchargeable : remplace simplement public/cv-orliac-komaclo.pdf
   cv: './cv-orliac-komaclo.pdf',
-  email: '[ton@email.com]',
+  email: 'orliackomaclo@gmail.com',
+  telephone: { label: '+229 01 69 29 74 28', tel: '+2290169297428', whatsapp: 'https://wa.me/2290169297428' },
   linkedin: { label: 'LinkedIn · Orliac Komaclo', url: 'https://www.linkedin.com/in/[ton-profil]' },
-  github: { label: 'GitHub · [ton-pseudo]', url: 'https://github.com/[ton-pseudo]' },
-  // Formspree (optionnel) : crée un formulaire sur formspree.io et colle son ID ici.
+  github: { label: 'GitHub · orliackomaclo', url: 'https://github.com/orliackomaclo' },
+  // Formspree : l'ID vient de la variable d'environnement VITE_FORMSPREE_ID
+  // (fichier .env en local, variable du dépôt GitHub en production).
   // Vide = le formulaire ouvre le client mail du visiteur (mailto:).
-  formspreeId: '',
+  formspreeId: import.meta.env.VITE_FORMSPREE_ID || '',
 }
 
 export const hero = {
@@ -28,11 +30,11 @@ export const hero = {
   titreFort: 'sites et des API',
   titreApres: ' qui servent vraiment.',
   intro:
-    "Je suis Orliac, développeur basé à Cotonou. Passé par Go Digital Technology, je conçois aujourd'hui des sites vitrines, des plateformes et des back-ends FastAPI avec Layers Tec.",
+    "Je suis Orliac, développeur freelance basé à Cotonou. Passé par Go Digital Technology et Mewan Logia, je conçois aujourd'hui, avec mon équipe Layers Tec, des sites vitrines, des plateformes Laravel et des back-ends FastAPI et Django.",
   stats: [
-    { valeur: 6, label: 'projets en ligne' },
-    { valeur: 2, label: 'structures' },
-    { valeur: '[X]', label: "ans d'expérience" }, // mets un nombre : il sera animé
+    { valeur: 7, label: 'projets en ligne' },
+    { valeur: 4, label: 'structures' },
+    { valeur: 4, label: "ans d'expérience" },
   ],
 }
 
@@ -75,11 +77,59 @@ export const projets = [
     structure: 'Layers Tec',
     groupes: ['layers'],
     theme: 'quickeat',
-    sousTitre: 'Back-end · Commande par QR code',
+    sousTitre: 'SaaS · Commande par QR code',
     description:
-      "API FastAPI d'une plateforme multi-restaurants : abonnements, tables et sessions, suivi des commandes et statistiques du tableau de bord.",
-    technos: ['FastAPI', 'PostgreSQL', 'Alembic', 'Render'],
+      'Plateforme multi-restaurants de commande au QR code : API FastAPI (abonnements, tables et sessions, suivi des commandes, statistiques) et front Next.js.',
+    technos: ['FastAPI', 'PostgreSQL', 'Alembic', 'Next.js', 'Docker'],
     lien: { label: "Lire l'étude de cas", route: { name: 'etude', params: { slug: 'quickeat' } } },
+    site: 'https://quickeat.bj',
+  },
+  {
+    slug: 'surpriz',
+    nom: 'Surpriz',
+    structure: 'Layers Tec',
+    groupes: ['layers'],
+    theme: 'surpriz',
+    sousTitre: 'Application · Messages programmés',
+    description:
+      "Des messages-cadeaux qui ne s'ouvrent qu'au bon moment : on écrit aujourd'hui, le destinataire découvre le mot à la date choisie.",
+    technos: ['Laravel', 'Inertia', 'Vue.js', 'Tailwind'],
+    lien: { label: 'Voir le site', url: 'https://surpriz.layers-tec.com' },
+  },
+  {
+    slug: 'adeco',
+    nom: 'Groupe ADECO',
+    structure: 'Layers Tec',
+    groupes: ['layers'],
+    theme: 'adeco',
+    sousTitre: 'Refonte · Site institutionnel',
+    description:
+      "Refonte du site d'un groupe multisectoriel de Cotonou, avec back-office par rôles, inscriptions en ligne aux événements (FIMEC, SIJA…) et export CSV.",
+    technos: ['Laravel', 'Tailwind', 'Alpine.js', 'MySQL'],
+    lien: { label: 'Voir le site', url: 'https://groupeadeco.com' },
+  },
+  {
+    slug: 'layers-tec',
+    nom: 'Layers Tec',
+    structure: 'Layers Tec',
+    groupes: ['layers'],
+    theme: 'layers',
+    sousTitre: "Site vitrine · Le studio de l'équipe",
+    description:
+      'Le site du studio : présence en ligne, logiciels, serveurs et réseau, avec le portfolio des réalisations administré depuis Filament.',
+    technos: ['Laravel', 'Filament', 'Tailwind'],
+    lien: { label: 'Voir le site', url: 'https://layers-tec.com' },
+  },
+  {
+    slug: 'oc-digital',
+    nom: 'OC Digital',
+    structure: 'Layers Tec',
+    groupes: ['layers'],
+    theme: 'ola',
+    sousTitre: 'Site vitrine · Agence de communication',
+    description:
+      "Site et back-office d'OC Digital (ex-Ola Compagny), agence de communication : SEO, hébergement et tableau de bord d'audience intégré.",
+    technos: ['Laravel', 'Filament', 'Tailwind'],
   },
   {
     slug: 'freekawa',
@@ -90,8 +140,8 @@ export const projets = [
     sousTitre: 'Plateforme · Soutien aux créateurs',
     description:
       'Plateforme où le public soutient ses créateurs de contenu par des dons, avec profils, catégories, défis et paiement mobile money.',
-    technos: ['[Techno]', 'FedaPay', 'Mobile money'],
-    lien: { label: 'Voir le site', url: '[URL du site Freekawa]' },
+    technos: ['Laravel', 'FedaPay', 'Mobile money'],
+    lien: { label: 'Voir le site', url: 'http://freekawa.me/' },
   },
   {
     slug: 'go-digital',
@@ -102,78 +152,70 @@ export const projets = [
     sousTitre: "Refonte · Site d'agence",
     description:
       "Refonte du site de l'agence : présentation des services (design, développement, data, cybersécurité) et des solutions maison.",
-    technos: ['[Technos utilisées]'],
-    lien: { label: 'Voir le site', url: '[URL du site Go Digital]' },
+    technos: ['Laravel'],
+    lien: { label: 'Voir le site', url: 'https://godigital.technology/web/' },
   },
   {
-    slug: 'layers-tec',
-    nom: 'Layers Tec',
-    structure: 'Projet perso',
-    groupes: ['layers'],
-    theme: 'layers',
-    sousTitre: 'Site vitrine · Mon studio',
-    description:
-      'Le site de mon studio digital : présence en ligne, logiciels, serveurs et réseau, avec le portfolio des réalisations.',
-    technos: ['[Technos utilisées]'],
-  },
-  {
-    slug: 'adeco',
-    nom: 'Groupe ADECO',
-    structure: 'Layers Tec',
-    groupes: ['layers'],
-    theme: 'adeco',
-    sousTitre: 'Refonte · Site institutionnel',
-    description:
-      "Refonte du site d'un groupe multisectoriel basé à Cotonou : pôles d'activité, initiatives et événements mis en avant.",
-    technos: ['[Technos utilisées]'],
-  },
-  {
-    slug: 'ola',
-    nom: 'Ola Compagny',
-    structure: 'Layers Tec',
-    groupes: ['layers'],
-    theme: 'ola',
-    sousTitre: '[Type de site]',
-    description: '[Une phrase sur le client et ce que tu as réalisé pour lui.]',
-    technos: ['[Technos utilisées]'],
+    slug: 'vaxconnect',
+    nom: 'Vaxconnect',
+    structure: 'Go Digital',
+    groupes: ['godigital'],
+    theme: 'vaxconnect',
+    sousTitre: 'Site web · Santé',
+    description: 'Site web de Vaxconnect, réalisé pendant mon passage chez Go Digital Technology.',
+    technos: ['WordPress'],
+    lien: { label: 'Voir le site', url: 'https://vaxconnect.com/web/' },
   },
 ]
 
 export const parcours = {
-  titre: "De l'agence à mon propre studio",
+  titre: "Freelance, avec l'équipe Layers Tec",
   intro:
-    "J'ai fait mes armes en agence sur des plateformes à fort trafic, puis j'ai lancé Layers Tec pour accompagner des entreprises de bout en bout.",
+    "Formé en architecture logicielle, j'ai travaillé en agence puis en entreprise avant de me lancer en freelance. Aujourd'hui, je porte mes projets avec mon équipe Layers Tec.",
   etapes: [
     {
       initiales: 'LT',
       couleur: 'lavande',
-      dates: "[Année] — aujourd'hui",
-      titre: 'Fondateur & développeur · Layers Tec',
-      texte:
-        'Studio digital à Cotonou : sites vitrines, refontes et back-ends sur mesure, dont QuickEat, Groupe ADECO et Ola Compagny.',
+      dates: "06/2026 — aujourd'hui",
+      titre: 'Développeur web freelance · avec Layers Tec',
+      texte: 'Sites vitrines, plateformes et back-ends sur mesure avec mon équipe : QuickEat, Surpriz, Groupe ADECO, OC Digital.',
+    },
+    {
+      initiales: 'ML',
+      couleur: 'menthe',
+      dates: '04/2024 — 06/2026',
+      titre: "Ingénieur d'exploitation informatique · Mewan Logia",
+      texte: 'Projets JAVIS, Zone Alarme, JAVIS HGRC et Malicia. Animation vidéo avec Vyond, outils LMS (Adapt Learning, Moodle).',
     },
     {
       initiales: 'GD',
       couleur: 'ciel',
-      dates: '[Année] — [Année]',
-      titre: '[Poste] · Go Digital Technology',
-      texte: "Développement de la plateforme Freekawa et refonte du site de l'agence.",
+      dates: '11/2022 — 06/2023',
+      titre: 'Analyste programmeur · Go Digital Technology',
+      texte: "Développement de Freekawa et Vaxconnect, refonte du site de l'agence.",
+    },
+    {
+      initiales: 'ED',
+      couleur: 'peche',
+      dates: '04/2022 — 11/2022',
+      titre: 'Stagiaire développeur web · E-DEV Technologie',
+      texte: "Python, Django et planification agile. Projet de fin d'études : plateforme de digitalisation du suivi de recommandations.",
     },
     {
       initiales: 'Éd',
-      couleur: 'peche',
-      dates: '[Année]',
-      titre: '[Formation] · [École]',
-      texte: '[Diplôme ou certification.]',
+      couleur: 'lavande',
+      dates: '2022',
+      titre: 'Licence IRT, Architecture logicielle · ESGIS Bénin',
+      texte: 'Certifications 2023 : Initiez-vous au Design Thinking, Approche Agile. Co-animateur bénévole des ateliers Design Thinking à Sèmè City Open Park.',
     },
   ],
 }
 
 export const stack = [
-  { titre: 'Back-end', couleur: 'lavande', outils: ['Python', 'FastAPI', 'SQLAlchemy', '[autre]'] },
-  { titre: 'Front-end', couleur: 'peche', outils: ['HTML / CSS', 'JavaScript', 'Vue.js', '[autre]'] },
-  { titre: 'Données', couleur: 'menthe', outils: ['PostgreSQL', 'Alembic', '[autre]'] },
-  { titre: 'Déploiement', couleur: 'ciel', outils: ['Render', 'Git & GitHub', '[autre]'] },
+  { titre: 'Back-end', couleur: 'lavande', outils: ['Python', 'FastAPI', 'Django', 'PHP', 'Laravel'] },
+  { titre: 'Front-end', couleur: 'peche', outils: ['HTML / CSS', 'JavaScript', 'Vue.js', 'Next.js', 'Tailwind', 'Bootstrap'] },
+  { titre: 'Données', couleur: 'menthe', outils: ['PostgreSQL', 'MySQL', 'Alembic'] },
+  { titre: 'Déploiement & outils', couleur: 'ciel', outils: ['Docker', 'Git & GitHub', 'Render', 'Filament', 'WordPress'] },
 ]
 
 export const contact = {
@@ -195,7 +237,8 @@ export const etudes = {
       { k: 'Rôle', v: 'Développeur back-end' },
       { k: 'Équipe', v: 'Back-end + 1 dev front' },
       { k: 'Stack', v: 'FastAPI · PostgreSQL · Alembic' },
-      { k: 'Hébergement', v: 'Render' },
+      { k: 'Hébergement', v: 'Docker · serveur privé' },
+      { k: 'En ligne', v: 'quickeat.bj' },
     ],
     defi: {
       titre: 'Plusieurs restaurants, une seule API, zéro confusion.',

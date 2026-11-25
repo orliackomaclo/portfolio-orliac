@@ -47,15 +47,20 @@ function sortir() {
           >{{ t }}</button>
         </li>
       </ul>
-      <RouterLink v-if="projet.lien?.route" class="card__link" :to="projet.lien.route">
-        {{ projet.lien.label }} <span class="arrow" aria-hidden="true">→</span>
-      </RouterLink>
-      <a v-else-if="lienExterne" class="card__link" :href="projet.lien.url" target="_blank" rel="noopener">
-        {{ projet.lien.label }} <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> {{ projet.nom }} (nouvel onglet)</span>
-      </a>
-      <span v-else-if="projet.lien" class="card__link card__link--todo" title="Ajoute l'URL dans src/data/portfolio.js">
-        {{ projet.lien.label }} <span class="ph">{{ projet.lien.url }}</span>
-      </span>
+      <div v-if="projet.lien || projet.site" class="card__links">
+        <RouterLink v-if="projet.lien?.route" class="card__link" :to="projet.lien.route">
+          {{ projet.lien.label }} <span class="arrow" aria-hidden="true">→</span>
+        </RouterLink>
+        <a v-else-if="lienExterne" class="card__link" :href="projet.lien.url" target="_blank" rel="noopener">
+          {{ projet.lien.label }} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> {{ projet.nom }} (nouvel onglet)</span>
+        </a>
+        <span v-else-if="projet.lien" class="card__link card__link--todo" title="Ajoute l'URL dans src/data/portfolio.js">
+          {{ projet.lien.label }} <span class="ph">{{ projet.lien.url }}</span>
+        </span>
+        <a v-if="projet.site" class="card__link card__link--ext" :href="projet.site" target="_blank" rel="noopener">
+          Voir le site <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> {{ projet.nom }} (nouvel onglet)</span>
+        </a>
+      </div>
     </div>
   </li>
 </template>

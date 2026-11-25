@@ -32,7 +32,7 @@ async function envoyer() {
       const r = await fetch(`https://formspree.io/f/${profil.formspreeId}`, {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, _subject: `Portfolio : nouveau message de ${form.nom.trim()}` }),
       })
       if (!r.ok) throw new Error()
       etat.value = 'ok'
@@ -66,6 +66,10 @@ async function envoyer() {
             <li class="contact__mail">
               <a :href="`mailto:${profil.email}`">{{ profil.email }}</a>
               <button type="button" class="copy-btn" @click="copier(profil.email, 'Email copié')">Copier</button>
+            </li>
+            <li class="contact__mail">
+              <a :href="`tel:${profil.telephone.tel}`">{{ profil.telephone.label }}</a>
+              <a class="copy-btn" :href="profil.telephone.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
             </li>
             <li><a :href="profil.linkedin.url" target="_blank" rel="noopener">{{ profil.linkedin.label }}</a></li>
             <li><a :href="profil.github.url" target="_blank" rel="noopener">{{ profil.github.label }}</a></li>

@@ -19,14 +19,14 @@ Installe l'extension recommandée **Vue - Official** (VS Code la propose à l'ou
 | Les couleurs, typos, espacements | `src/assets/main.css` (variables en haut du fichier) |
 | Une section de l'accueil | `src/components/*Section.vue` |
 | L'étude de cas | `src/views/CaseStudyView.vue` (contenu dans `portfolio.js` → `etudes`) |
-| Le CV PDF | `cv/cv.html`, puis régénérer (voir plus bas) |
-| Ma photo | dépose `public/orliac.jpg`, puis `photo: './orliac.jpg'` dans `portfolio.js` |
+| Le CV PDF | remplace `public/cv-orliac-komaclo.pdf` |
+| Ma photo | remplace `public/orliac.jpg` |
 
 Pour **ajouter une étude de cas** : ajoute une entrée dans `etudes` (copie `quickeat`) et, sur la carte du projet, mets `lien: { label: "Lire l'étude de cas", route: { name: 'etude', params: { slug: 'ton-slug' } } }`.
 
 ## Fonctionnalités dynamiques
 
-- **Palette de commandes** `Ctrl+K` / `⌘K` : aller à une section, ouvrir l'étude de cas, copier l'email, ouvrir le CV, LinkedIn ou GitHub.
+- **Palette de commandes** `Ctrl+K` / `⌘K` (raccourci clavier uniquement) : aller à une section, ouvrir l'étude de cas, copier l'email, ouvrir le CV, LinkedIn ou GitHub.
 - **Terminal interactif** dans le hero : 3 requêtes de l'API QuickEat rejouées avec effet de frappe, avec des onglets cliquables.
 - **Compteurs animés** sur les statistiques.
 - **Filtres animés** (Tous / Go Digital / Layers Tec), avec un compteur par filtre. Un clic sur une techno filtre les projets qui l'utilisent.
@@ -36,11 +36,20 @@ Pour **ajouter une étude de cas** : ajoute une entrée dans `etudes` (copie `qu
 - **Étude de cas** : barre de lecture, titre animé lettre par lettre, bouton copier sur le code, et **démo interactive « Avant / Après »** du calcul du chiffre d'affaires.
 - Transitions entre les pages, apparitions au scroll et page 404. Toutes les animations sont coupées si le visiteur a activé « réduire les animations ».
 
-## Formulaire de contact
+## Formulaire de contact (emails)
 
-Par défaut, le formulaire ouvre le client mail du visiteur. Pour recevoir les messages directement :
-1. Crée un formulaire gratuit sur [formspree.io](https://formspree.io).
-2. Colle son ID dans `formspreeId` (`src/data/portfolio.js`).
+Les messages du formulaire arrivent dans ta boîte mail via [Formspree](https://formspree.io) (gratuit, 50 messages/mois). L'ID du formulaire est lu dans la variable d'environnement `VITE_FORMSPREE_ID`. Si elle est vide, le formulaire ouvre le client mail du visiteur.
+
+1. Crée un compte sur formspree.io avec `orliackomaclo@gmail.com`, puis **New form**.
+2. Récupère l'ID : la partie après `/f/` dans `https://formspree.io/f/xxxxxxxx`.
+3. **En local** : colle-le dans `.env` (copie de `.env.example`, jamais commité), puis relance `npm run dev`.
+   ```
+   VITE_FORMSPREE_ID=xxxxxxxx
+   ```
+4. **En production** : sur GitHub, **Settings → Secrets and variables → Actions → onglet Variables → New repository variable**, avec le nom `VITE_FORMSPREE_ID` et l'ID comme valeur. Le workflow l'injecte au build.
+5. Envoie un premier message de test depuis le site en ligne : Formspree te demande de confirmer le formulaire par email (une seule fois).
+
+Le visiteur saisit son email : tu peux répondre directement depuis Gmail.
 
 ## Déployer sur GitHub Pages
 
@@ -59,12 +68,13 @@ Par défaut, le formulaire ouvre le client mail du visiteur. Pour recevoir les m
 
 Le site utilise des URL avec `#` (ex. `/#/etude-de-cas/quickeat`) : elles fonctionnent sur GitHub Pages sans configuration.
 
-## Régénérer le CV PDF
+## Changer le CV
 
-Ouvre `cv/cv.html` dans Chrome, puis :
-1. Imprimer → « Enregistrer au format PDF ».
-2. Marges : Aucune, et coche « Graphiques d'arrière-plan ».
-3. Enregistre le fichier sous `public/cv-orliac-komaclo.pdf`.
+Remplace `public/cv-orliac-komaclo.pdf` par ta nouvelle version (même nom de fichier). Le bouton « Télécharger le CV » pointe dessus.
+
+## Thème clair / sombre
+
+Le site suit le réglage du système, et le visiteur peut basculer avec le bouton soleil/lune du header (ou `Ctrl+K` → « mode sombre »). Les couleurs des deux thèmes sont en haut de `src/assets/main.css`.
 
 ## Commandes
 

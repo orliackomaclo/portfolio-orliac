@@ -4,18 +4,26 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Orliac Komaclo · Développeur web à Cotonou</title>
-    <meta name="description" content="Orliac Komaclo, développeur web à Cotonou (Bénin) et fondateur du studio Layers Tec : sites vitrines, plateformes et back-ends FastAPI.">
+    <meta name="description" content="Orliac Komaclo, développeur web freelance à Cotonou (Bénin), avec l'équipe Layers Tec : sites vitrines, plateformes Laravel et back-ends FastAPI et Django.">
     <meta name="author" content="Orliac Komaclo">
     <meta name="theme-color" content="#5B3DF5">
-    <!-- Remplace [ton-domaine] une fois le site en ligne -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:title" content="Orliac Komaclo · Développeur web à Cotonou">
-    <meta property="og:description" content="Sites vitrines, plateformes et back-ends FastAPI, avec le studio Layers Tec.">
-    <meta property="og:url" content="https://[ton-domaine]/">
-    <!-- <meta property="og:image" content="https://[ton-domaine]/og-image.png"> -->
+    <meta property="og:description" content="Sites vitrines, plateformes Laravel et back-ends FastAPI et Django, avec l'équipe Layers Tec.">
+    <meta property="og:url" content="https://orliackomaclo.github.io/portfolio-orliac/">
+    <meta property="og:image" content="https://orliackomaclo.github.io/portfolio-orliac/orliac.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <!-- Applique le thème choisi avant le rendu (évite un flash clair) -->
+    <script>
+      (function () {
+        var t = null
+        try { t = localStorage.getItem('theme') } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+      })()
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@400;500;600;700;800&display=swap">

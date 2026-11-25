@@ -2,7 +2,7 @@
 <script setup>
 import { ref, computed, watch, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
-import { paletteOuverte, allerA, copier } from '../composables/useUi.js'
+import { paletteOuverte, allerA, copier, theme, basculerTheme } from '../composables/useUi.js'
 import { profil, projets } from '../data/portfolio.js'
 
 const router = useRouter()
@@ -20,7 +20,9 @@ const actions = computed(() => [
     .filter((p) => p.lien?.route)
     .map((p) => ({ groupe: 'Projets', label: `Étude de cas ${p.nom}`, hint: p.sousTitre, run: () => router.push(p.lien.route) })),
   { groupe: 'Actions', label: "Copier l'adresse email", hint: profil.email, run: () => copier(profil.email, 'Email copié') },
+  { groupe: 'Actions', label: theme.value === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre', hint: 'Thème', run: basculerTheme },
   { groupe: 'Actions', label: 'Télécharger le CV', hint: 'PDF', run: () => window.open(profil.cv, '_blank') },
+  { groupe: 'Actions', label: 'Écrire sur WhatsApp', hint: profil.telephone.label, run: () => window.open(profil.telephone.whatsapp, '_blank', 'noopener') },
   { groupe: 'Actions', label: 'Ouvrir LinkedIn', hint: 'Nouvel onglet', run: () => window.open(profil.linkedin.url, '_blank', 'noopener') },
   { groupe: 'Actions', label: 'Ouvrir GitHub', hint: 'Nouvel onglet', run: () => window.open(profil.github.url, '_blank', 'noopener') },
 ])
