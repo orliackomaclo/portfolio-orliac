@@ -48,7 +48,7 @@ onMounted(async () => {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2))
   renderer.shadowMap.enabled = !mobile
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.domElement.setAttribute('aria-hidden', 'true')
   stage.value.insertBefore(renderer.domElement, labelsEl.value)
 
