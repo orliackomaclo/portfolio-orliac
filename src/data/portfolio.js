@@ -17,7 +17,7 @@ export const profil = {
   cv: './cv-orliac-komaclo.pdf',
   email: 'orliackomaclo@gmail.com',
   telephone: { label: '+229 01 69 29 74 28', tel: '+2290169297428', whatsapp: 'https://wa.me/2290169297428' },
-  linkedin: { label: 'LinkedIn · Orliac Komaclo', url: 'https://www.linkedin.com/in/[ton-profil]' },
+  linkedin: { label: 'LinkedIn · Orliac Komaclo', url: 'https://www.linkedin.com/in/orliac-komaclo-112a9634a/' },
   github: { label: 'GitHub · orliackomaclo', url: 'https://github.com/orliackomaclo' },
   // Formspree : l'ID vient de la variable d'environnement VITE_FORMSPREE_ID
   // (fichier .env en local, variable du dépôt GitHub en production).
