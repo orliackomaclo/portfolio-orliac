@@ -3,6 +3,7 @@ import { profil, hero } from '../data/portfolio.js'
 import { allerA } from '../composables/useUi.js'
 import StatCounter from './StatCounter.vue'
 import ApiTerminal from './ApiTerminal.vue'
+import LayerStack3D from './LayerStack3D.vue'
 </script>
 
 <template>
@@ -24,19 +25,28 @@ import ApiTerminal from './ApiTerminal.vue'
         </div>
       </div>
 
-      <div class="hero__side">
-        <div class="profile">
-          <div class="profile__photo">
-            <img v-if="profil.photo" :src="profil.photo" :alt="`Portrait de ${profil.nom}`" width="132" height="132">
+      <div class="hero__visual">
+        <LayerStack3D class="hero__stage" />
+        <ApiTerminal class="terminal--float" />
+      </div>
+    </div>
+
+    <!-- Carte profil et stats, sous le hero -->
+    <div class="container">
+      <div class="profile-strip">
+        <div class="profile-strip__who">
+          <div class="profile__photo profile__photo--sm">
+            <img v-if="profil.photo" :src="profil.photo" :alt="`Portrait de ${profil.nom}`" width="88" height="88">
             <span v-else>[Ta photo]</span>
           </div>
-          <p class="profile__name">{{ profil.nom }}</p>
-          <p class="profile__role">{{ profil.titre }} · {{ profil.ville }}</p>
-          <ul class="stats" role="list">
-            <StatCounter v-for="s in hero.stats" :key="s.label" :valeur="s.valeur" :label="s.label" />
-          </ul>
+          <div>
+            <p class="profile__name">{{ profil.nom }}</p>
+            <p class="profile__role">{{ profil.titre }} · {{ profil.ville }}</p>
+          </div>
         </div>
-        <ApiTerminal />
+        <ul class="stats stats--strip" role="list">
+          <StatCounter v-for="s in hero.stats" :key="s.label" :valeur="s.valeur" :label="s.label" />
+        </ul>
       </div>
     </div>
   </section>

@@ -63,6 +63,14 @@ export const requetesApi = [
   },
 ]
 
+/* Pile 3D du hero : un calque par couche de ton métier (du bas vers le haut).
+   Ajoute, retire ou renomme librement ; "couleur" en hexadécimal. */
+export const calques3d = [
+  { nom: 'Données', outil: 'PostgreSQL', couleur: '#2FB383' },
+  { nom: 'API', outil: 'FastAPI', couleur: '#5B3DF5' },
+  { nom: 'Interface', outil: 'Vue.js', couleur: '#FF8A65' },
+]
+
 export const filtres = [
   { id: 'tous', label: 'Tous' },
   { id: 'godigital', label: 'Go Digital' },
@@ -215,7 +223,7 @@ export const stack = [
   { titre: 'Back-end', couleur: 'lavande', outils: ['Python', 'FastAPI', 'Django', 'PHP', 'Laravel'] },
   { titre: 'Front-end', couleur: 'peche', outils: ['HTML / CSS', 'JavaScript', 'Vue.js', 'Next.js', 'Tailwind', 'Bootstrap'] },
   { titre: 'Données', couleur: 'menthe', outils: ['PostgreSQL', 'MySQL', 'Alembic'] },
-  { titre: 'Déploiement & outils', couleur: 'ciel', outils: ['Docker', 'Git & GitHub', 'Render', 'Filament', 'WordPress'] },
+  { titre: 'Déploiement & outils', couleur: 'ciel', outils: ['Docker', 'Git & GitHub', 'Filament', 'WordPress'] },
 ]
 
 export const contact = {

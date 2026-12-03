@@ -6,4 +6,6 @@ import vue from '@vitejs/plugin-vue'
 export default defineConfig({
   plugins: [vue()],
   base: './',
+  // Three.js (≈ 190 Ko gzip) est chargé à part, après le texte : avertissement inutile
+  build: { chunkSizeWarningLimit: 800 },
 })
